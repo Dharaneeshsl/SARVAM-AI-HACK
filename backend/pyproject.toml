@@ -1,0 +1,26 @@
+[project]
+name = "callpilot"
+version = "0.1.0"
+description = "Voice agent that makes appointment calls in Tamil, Hindi and English, with user approval"
+requires-python = ">=3.11"
+dependencies = [
+  "pipecat-ai[webrtc,sarvam,runner]>=1.19,<2",
+  "fastapi",
+  "uvicorn[standard]",
+  "httpx",
+  "python-multipart",
+  "python-dotenv",
+  "tzdata",
+]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "pytest-xdist"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
